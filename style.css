@@ -1,0 +1,295 @@
+:root {
+    --wa-bg: #EFE7DE;
+    --wa-header: #008069;
+    --wa-header-text: #FFFFFF;
+    --wa-incoming: #FFFFFF;
+    --wa-outgoing: #D9FDD3;
+    --wa-input-bg: #FFFFFF;
+    --shadow-sm: 0 1px 0.5px rgba(0,0,0,0.13);
+    --starbucks-green: #00704A;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #d1d7db; /* Desktop background */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Mobile Wrapper for Desktop View */
+.app-container {
+    width: 100%;
+    height: 100%;
+    max-width: 414px; /* iPhone Max width */
+    max-height: 896px;
+    background-color: var(--wa-bg);
+    background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+    background-blend-mode: overlay;
+    background-opacity: 0.1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+/* Status Bar */
+.status-bar {
+    height: 30px;
+    background-color: var(--wa-header);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.status-icons {
+    display: flex;
+    gap: 5px;
+}
+
+/* Header */
+.wa-header {
+    height: 60px;
+    background-color: var(--wa-header);
+    color: var(--wa-header-text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.profile-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.verified-name {
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.verified-badge {
+    font-size: 14px;
+    color: #25d366; /* WhatsApp check color sometimes varies, but green check is good */
+    background: white;
+    border-radius: 50%;
+}
+
+.status {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.header-right {
+    display: flex;
+    gap: 15px;
+    padding-right: 5px;
+}
+
+/* Chat Area */
+.chat-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    scroll-behavior: smooth;
+    padding-bottom: 20px;
+}
+
+.encryption-msg {
+    align-self: center;
+    background: rgba(255,249,196,0.8);
+    color: #555;
+    font-size: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-align: center;
+    max-width: 80%;
+    margin-bottom: 10px;
+    margin-top: 5px;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.date-divider {
+    align-self: center;
+    background: rgba(225,245,254,0.9);
+    color: #555;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+}
+
+/* Messages */
+.message {
+    max-width: 80%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 15px;
+    line-height: 1.4;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+    animation: fadeIn 0.3s ease forwards;
+    transform-origin: bottom;
+}
+
+.message.bot {
+    align-self: flex-start;
+    background-color: var(--wa-incoming);
+    border-top-left-radius: 0;
+}
+
+.message.user {
+    align-self: flex-end;
+    background-color: var(--wa-outgoing);
+    border-top-right-radius: 0;
+}
+
+.msg-time {
+    font-size: 11px;
+    color: #999;
+    float: right;
+    margin-top: 4px;
+    margin-left: 10px;
+}
+
+.msg-tail-in {
+    position: absolute;
+    top: 0;
+    left: -8px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid var(--wa-incoming);
+    border-left: 10px solid transparent;
+}
+
+.msg-tail-out {
+    position: absolute;
+    top: 0;
+    right: -8px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid var(--wa-outgoing);
+    border-right: 10px solid transparent;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer / Inputs */
+.wa-footer {
+    background-color: #F0F2F5;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.quick-replies-wrapper {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none; /* Hide scrollbar Firefox */
+}
+.quick-replies-wrapper::-webkit-scrollbar {
+    display: none; /* Hide scrollbar Chrome */
+}
+
+.quick-reply-btn {
+    background-color: white;
+    border: 1px solid #ddd;
+    color: var(--starbucks-green);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+    font-family: 'Outfit', sans-serif;
+}
+
+.quick-reply-btn:active {
+    background-color: #e8f5e9;
+    transform: scale(0.95);
+}
+
+.input-bar {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px 10px 10px;
+    gap: 10px;
+}
+
+.input-field {
+    flex: 1;
+    background-color: var(--wa-input-bg);
+    border-radius: 20px;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.input-field input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 15px;
+}
+
+.icon-btn {
+    color: #8696a0;
+    cursor: pointer;
+    font-size: 24px;
+}
+
+.mic-btn {
+    background-color: var(--wa-header);
+    color: white;
+    border-radius: 50%;
+    padding: 10px;
+    font-size: 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
