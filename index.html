@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Starby | Starbucks Dubai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Base hidden state for loading */
+        body { opacity: 0; transition: opacity 0.5s; }
+    </style>
+</head>
+<body onload="document.body.style.opacity='1'">
+
+    <div class="app-container">
+        <!-- Status Bar (Mock) -->
+        <div class="status-bar">
+            <span>11:43</span>
+            <div class="status-icons">
+                <i class="material-icons-round" style="font-size: 16px;">signal_cellular_alt</i>
+                <i class="material-icons-round" style="font-size: 16px;">wifi</i>
+                <i class="material-icons-round" style="font-size: 16px;">battery_full</i>
+            </div>
+        </div>
+
+        <!-- WhatsApp Header -->
+        <header class="wa-header">
+            <div class="header-left">
+                <i class="material-icons-round back-btn">arrow_back</i>
+                <div class="profile-info">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d3/Starbucks_Corporation_Logo_2011.svg/1200px-Starbucks_Corporation_Logo_2011.svg.png" alt="Starbucks" class="profile-pic">
+                    <div class="profile-text">
+                        <h1 class="verified-name">
+                            Starbucks UAE 
+                            <i class="material-icons-round verified-badge">check_circle</i>
+                        </h1>
+                        <p class="status">Business Account</p>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <i class="material-icons-round">videocam</i>
+                <i class="material-icons-round">call</i>
+                <i class="material-icons-round">more_vert</i>
+            </div>
+        </header>
+
+        <!-- Chat Area -->
+        <main class="chat-area" id="chat-container">
+            <div class="encryption-msg">
+                <i class="material-icons-round" style="font-size: 12px;">lock</i> 
+                Messages are end-to-end encrypted. No one outside of this chat, not even WhatsApp, can read or listen to them.
+            </div>
+            
+            <!-- Date Divider -->
+            <div class="date-divider">Today</div>
+
+            <!-- Messages will be injected here via JS -->
+            
+        </main>
+
+        <!-- Quick Replies / Input Area -->
+        <footer class="wa-footer">
+            <div id="quick-replies-container" class="quick-replies-wrapper">
+                <!-- Buttons will appear here -->
+            </div>
+            
+            <div class="input-bar">
+                <i class="material-icons-round icon-btn">add</i>
+                <div class="input-field">
+                    <input type="text" placeholder="Message" disabled>
+                    <i class="material-icons-round icon-btn inside">sticky_note_2</i>
+                </div>
+                <i class="material-icons-round icon-btn">photo_camera</i>
+                <i class="material-icons-round icon-btn mic-btn">mic</i>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="logic.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
